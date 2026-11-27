@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Sky Limit Cleaning Service &amp; Laundry | Amamorley, Accra · Nationwide</title>
+<meta name="description" content="Sky Limit Cleaning Service & Laundry: home, office, move-in/move-out, post-construction, event and carpet cleaning, plus wash, dry and iron laundry with pickup and delivery. Amamorley, Accra. Nationwide services available.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Sky Limit — brand from THEIR shop sign + uniforms: sky-blue panel, yellow band, navy lettering, crew in hi-vis
+   yellow vests. Structure is new for us: hero photo starts misted and a squeegee wipes it clean; services hang as
+   laundry tags on a clothesline; their own 4-step laundry process; a hi-vis "job ticket" that fills in live and
+   goes to WhatsApp; crew gallery. Lilita One + Atkinson Hyperlegible. */
+:root { --sky: #63bde8; --sky-l: #dff1fb; --sky-d: #2a8fc4; --yellow: #f7d417; --vest: #d8f028; --navy: #183a6b; --ink: #13233d;
+  --mute: #4a5b74; --white: #fff; --head: "Lilita One", "Arial Rounded MT Bold", sans-serif; --body: "Atkinson Hyperlegible", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--sky-l); color: var(--ink); font: 400 17.5px/1.6 var(--body); }
+a { color: inherit; }
+.wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+h1, h2, h3 { font-family: var(--head); font-weight: 400; letter-spacing: .01em; }
+.band { background: var(--yellow); color: var(--navy); font: 400 15px/1 var(--head); letter-spacing: .06em; text-transform: uppercase; }
+.band .wrap { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; flex-wrap: wrap; }
+.band a { text-decoration: none; }
+nav.top { background: var(--navy); color: #fff; }
+nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand svg { width: 40px; height: 40px; }
+.brand b { font: 400 22px/1 var(--head); letter-spacing: .02em; }
+.brand small { display: block; font: 700 11px/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); }
+.links { display: flex; gap: 24px; font-weight: 700; font-size: 15.5px; }
+.links a { text-decoration: none; color: #d8e6f5; } .links a:hover { color: var(--yellow); }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; background: var(--yellow); color: var(--navy);
+  font: 400 18px/1 var(--head); letter-spacing: .03em; text-decoration: none; border: 0; cursor: pointer; box-shadow: 0 4px 0 #c9a90c; }
+.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #c9a90c; }
+.btn.sky { background: #fff; color: var(--navy); box-shadow: 0 4px 0 #b7d8ea; }
+
+/* HERO: squeegee wipe */
+.hero { background: linear-gradient(180deg, var(--sky) 0%, var(--sky-l) 100%); padding: 56px 0 70px; position: relative; overflow: hidden; }
+.cloud { position: absolute; background: #fff; border-radius: 999px; opacity: .8; }
+.cloud::before, .cloud::after { content: ""; position: absolute; background: #fff; border-radius: 50%; }
+.c1 { width: 220px; height: 60px; top: 40px; left: -40px; } .c1::before { width: 110px; height: 110px; top: -55px; left: 40px; } .c1::after { width: 80px; height: 80px; top: -35px; left: 120px; }
+.c2 { width: 180px; height: 50px; top: 120px; right: 4%; } .c2::before { width: 90px; height: 90px; top: -45px; left: 30px; } .c2::after { width: 60px; height: 60px; top: -25px; left: 100px; }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; position: relative; }
+.hero h1 { margin: 0; font-size: clamp(46px, 6.6vw, 84px); line-height: .98; color: var(--navy); }
+.hero h1 span { color: #fff; -webkit-text-stroke: 2px var(--navy); }
+.hero p { font-size: 19px; color: var(--navy); max-width: 30em; margin: 20px 0 28px; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.glass { position: relative; aspect-ratio: 720/951; max-height: 640px; border-radius: 28px; overflow: hidden; border: 8px solid #fff; box-shadow: 0 30px 60px -25px rgba(24,58,107,.6); }
+.glass img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.glass .fog { filter: blur(7px) brightness(1.18) saturate(.55); }
+.glass .haze { position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), rgba(255,255,255,.25) 60%),
+  radial-gradient(circle at 70% 60%, rgba(220,230,240,.5) 0 3px, transparent 4px) 0 0/34px 34px; }
+.fogwrap { position: absolute; inset: 0; clip-path: inset(0 0 0 0%); }
+.squeegee { position: absolute; top: -4%; height: 108%; width: 30px; left: 0%; transform: translateX(-50%); }
+.squeegee i { position: absolute; inset: 0 9px; background: linear-gradient(90deg, #11284d, #2f5f9e, #11284d); border-radius: 6px; }
+.squeegee b { position: absolute; left: 50%; top: 50%; width: 70px; height: 16px; transform: translate(4px, -50%); background: var(--yellow); border-radius: 0 8px 8px 0; }
+.badge { position: absolute; left: 18px; bottom: 18px; background: var(--vest); color: var(--navy); font: 400 15px/1 var(--head); padding: 10px 14px; border-radius: 12px; letter-spacing: .04em; }
+
+/* CLOTHESLINE of services */
+.line-sec { padding: 80px 0 60px; }
+.sec-h { text-align: center; }
+.sec-h h2 { margin: 0; font-size: clamp(36px, 4.6vw, 56px); color: var(--navy); }
+.sec-h p { color: var(--mute); margin: 8px auto 0; max-width: 34em; }
+.rope { position: relative; margin-top: 40px; }
+.rope svg { position: absolute; left: 0; top: 0; width: 100%; height: 60px; }
+.tags { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 22px; padding-top: 22px; position: relative; }
+.tag { position: relative; background: #fff; border-radius: 6px 6px 18px 18px; padding: 34px 18px 20px; text-align: center; transform-origin: 50% -16px;
+  box-shadow: 0 14px 24px -16px rgba(24,58,107,.5); border-top: 10px solid var(--sky); }
+.tag:nth-child(even) { border-top-color: var(--yellow); }
+.tag::before { content: ""; position: absolute; top: -26px; left: 50%; width: 14px; height: 30px; transform: translateX(-50%); background: #c58a4b; border-radius: 3px; box-shadow: inset -4px 0 0 rgba(0,0,0,.15); }
+.tag .ic { font-size: 34px; line-height: 1; }
+.tag h3 { margin: 10px 0 6px; font-size: 22px; color: var(--navy); }
+.tag p { margin: 0; font-size: 15px; color: var(--mute); }
+
+/* PROCESS */
+.process { background: var(--navy); color: #fff; padding: 70px 0; }
+.process h2 { margin: 0 0 30px; font-size: clamp(32px, 4vw, 48px); text-align: center; }
+.process h2 em { font-style: normal; color: var(--yellow); }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: s; }
+.step { background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.18); border-radius: 22px; padding: 26px 20px; position: relative; counter-increment: s; }
+.step::before { content: counter(s); position: absolute; top: -18px; left: 20px; width: 40px; height: 40px; border-radius: 50%; background: var(--yellow); color: var(--navy); display: grid; place-items: center; font: 400 20px var(--head); }
+.step h3 { margin: 10px 0 6px; font-size: 22px; }
+.step p { margin: 0; color: #c8d6ea; font-size: 15.5px; }
+
+/* JOB TICKET */
+.ticket-sec { padding: 84px 0; }
+.ticket-sec .grid { display: grid; grid-template-columns: 1fr .9fr; gap: 46px; align-items: start; }
+.ticket-sec h2 { margin: 0 0 10px; font-size: clamp(36px, 4.4vw, 54px); color: var(--navy); }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.chip { border: 2px solid var(--navy); background: #fff; color: var(--navy); border-radius: 999px; padding: 10px 16px; font: 700 15px var(--body); cursor: pointer; }
+.chip.on { background: var(--navy); color: var(--yellow); }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fields label { font: 700 13px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); display: grid; gap: 6px; }
+.fields input, .fields select { font: 400 16px var(--body); padding: 12px 14px; border-radius: 12px; border: 2px solid #b9d6e8; background: #fff; color: var(--ink); }
+.ticket { background: var(--vest); color: var(--navy); border-radius: 18px; padding: 26px 26px 22px; position: relative; box-shadow: 0 24px 40px -24px rgba(24,58,107,.55);
+  background-image: repeating-linear-gradient(135deg, transparent 0 22px, rgba(255,255,255,.35) 22px 30px); }
+.ticket::before { content: ""; position: absolute; left: 0; right: 0; top: 64px; border-top: 3px dashed rgba(24,58,107,.45); }
+.ticket h3 { margin: 0 0 30px; font-size: 26px; display: flex; justify-content: space-between; }
+.ticket h3 span { font: 700 14px var(--body); letter-spacing: .1em; }
+.ticket dl { margin: 0; display: grid; gap: 10px; }
+.ticket dt { font: 700 12px var(--body); letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+.ticket dd { margin: 2px 0 0; font: 400 21px/1.2 var(--head); }
+.ticket .go { margin-top: 20px; width: 100%; justify-content: center; background: var(--navy); color: var(--yellow); box-shadow: 0 4px 0 #0c2142; }
+
+/* CREW */
+.crew { padding: 0 0 84px; }
+.crew .grid { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 16px; }
+.crew figure { margin: 0; border-radius: 22px; overflow: hidden; position: relative; border: 6px solid #fff; box-shadow: 0 18px 30px -20px rgba(24,58,107,.55); }
+.crew img { width: 100%; height: 100%; object-fit: cover; display: block; aspect-ratio: 3/4; }
+.crew figure:last-child img { aspect-ratio: auto; height: 100%; }
+.crew figcaption { position: absolute; left: 12px; bottom: 12px; background: #fff; color: var(--navy); font: 400 15px var(--head); padding: 7px 12px; border-radius: 10px; }
+footer { background: var(--navy); color: #c8d6ea; padding: 40px 0; }
+footer .wrap { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 24px; }
+footer b { font: 400 22px var(--head); color: #fff; }
+footer a { text-decoration: none; color: var(--yellow); }
+
+@media (max-width: 860px) {
+  .links { display: none; }
+  .hero .wrap, .ticket-sec .grid { grid-template-columns: 1fr; gap: 30px; }
+  .glass { max-height: 460px; }
+  .tags { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; row-gap: 30px; }
+  .fields { grid-template-columns: 1fr; }
+  .crew .grid { grid-template-columns: 1fr 1fr; } .crew figure:last-child { grid-column: 1 / -1; }
+  footer .wrap { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) { .tags { grid-template-columns: 1fr; } .band .wrap span:last-child { display: none; } }
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+
+<div class="band"><div class="wrap"><a href="tel:+233548093344">📞 0548 093 344 · 0598 926 941</a><span>Nationwide services available</span></div></div>
+<nav class="top"><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#63bde8"/><path d="M9 25 a6 6 0 0 1 6-6 a7 7 0 0 1 13 1 a5 5 0 0 1 3 9 H12 a4 4 0 0 1-3-4z" fill="#fff"/><path d="M20 8 l2 4 4 1-4 1-2 4-2-4-4-1 4-1z" fill="#f7d417"/></svg>
+    <span><b>Sky Limit</b><small>Cleaning service &amp; laundry</small></span></a>
+  <div class="links"><a href="#services">Services</a><a href="#laundry">Laundry pickup</a><a href="#book">Book a clean</a><a href="#crew">Our crew</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <i class="cloud c1"></i><i class="cloud c2"></i>
+  <div class="wrap">
+    <div>
+      <h1>Your space deserves a <span>spotless</span> finish.</h1>
+      <p>Deep cleaning you can trust: homes, offices, new builds and events, plus wash, dry and iron laundry picked up from your door. Based in Amamorley, working nationwide.</p>
+      <div class="ctas"><a class="btn" href="#book">Book a clean →</a><a class="btn sky" href="#laundry">Laundry pickup</a></div>
+    </div>
+    <div class="glass" id="glass">
+      <img src="img/crew.jpg" alt="Sky Limit crew cleaning the glass walls of a new house">
+      <div class="fogwrap" id="fog"><img class="fog" src="img/crew.jpg" alt=""><i class="haze"></i></div>
+      <div class="squeegee" id="sq" aria-hidden="true"><i></i><b></b></div>
+      <span class="badge">★ 4.8 on Google · 30 reviews</span>
+    </div>
+  </div>
+</header>
+
+<section class="line-sec" id="services"><div class="wrap">
+  <div class="sec-h"><h2>What we clean</h2><p>Pick your job. We bring the crew, the equipment and the hi-vis.</p></div>
+  <div class="rope"><svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q500 46 1000 8" fill="none" stroke="#183a6b" stroke-width="3"/></svg>
+    <div class="tags">
+      <div class="tag"><div class="ic">🏠</div><h3>Home cleaning</h3><p>Regular and deep cleans for every room.</p></div>
+      <div class="tag"><div class="ic">🏢</div><h3>Office cleaning</h3><p>Desks, floors, glass and washrooms, on your schedule.</p></div>
+      <div class="tag"><div class="ic">📦</div><h3>Move-in / move-out</h3><p>Hand over or move into a spotless space.</p></div>
+      <div class="tag"><div class="ic">🏗️</div><h3>Post-construction</h3><p>Dust, paint and cement off floors, glass and fittings.</p></div>
+      <div class="tag"><div class="ic">🎉</div><h3>Before &amp; after events</h3><p>Ready for your guests, and clean again after.</p></div>
+      <div class="tag"><div class="ic">🧺</div><h3>Laundry</h3><p>Wash, dry and iron, picked up and delivered.</p></div>
+      <div class="tag"><div class="ic">🧽</div><h3>Carpet cleaning</h3><p>Deep-washed carpets and rugs.</p></div>
+      <div class="tag"><div class="ic">🛠️</div><h3>Equipment rental</h3><p>Rent professional cleaning equipment.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="process" id="laundry"><div class="wrap">
+  <h2>Laundry, <em>without leaving home</em></h2>
+  <div class="steps">
+    <div class="step"><h3>Bag it</h3><p>Put all your dirty clothes in a bag.</p></div>
+    <div class="step"><h3>We pick up</h3><p>Our team collects from your door.</p></div>
+    <div class="step"><h3>We clean</h3><p>Washed, dried and ironed with care.</p></div>
+    <div class="step"><h3>We deliver</h3><p>Clean, folded clothes back to you.</p></div>
+  </div>
+</div></section>
+
+<section class="ticket-sec" id="book"><div class="wrap grid">
+  <div>
+    <h2>Book a clean</h2>
+    <p style="color:var(--mute);margin:0">Tap your job, add the details and your ticket fills in. Send it on WhatsApp and we will confirm.</p>
+    <div class="chips" id="chips">
+      <button class="chip on">Home cleaning</button><button class="chip">Office cleaning</button><button class="chip">Move-in / move-out</button>
+      <button class="chip">Post-construction</button><button class="chip">Event cleaning</button><button class="chip">Laundry pickup</button><button class="chip">Carpet cleaning</button>
+    </div>
+    <div class="fields">
+      <label>Size<select id="size"><option>1–2 rooms</option><option>3–4 rooms</option><option>5+ rooms / whole house</option><option>Small office</option><option>Large office / building</option></select></label>
+      <label>Preferred date<input type="date" id="date"></label>
+      <label>Area / location<input id="area" placeholder="e.g. Amamorley, Kasoa, East Legon"></label>
+      <label>Your name<input id="name" placeholder="Name"></label>
+    </div>
+  </div>
+  <div class="ticket" id="ticket">
+    <h3>JOB TICKET <span id="tno">#SL-0000</span></h3>
+    <dl>
+      <div><dt>Job</dt><dd id="t-job">Home cleaning</dd></div>
+      <div><dt>Size</dt><dd id="t-size">1–2 rooms</dd></div>
+      <div><dt>Date</dt><dd id="t-date">Choose a date</dd></div>
+      <div><dt>Location</dt><dd id="t-area">Add your area</dd></div>
+    </dl>
+    <button class="btn go" id="send">Send ticket on WhatsApp →</button>
+  </div>
+</div></section>
+
+<section class="crew" id="crew"><div class="wrap">
+  <div class="sec-h" style="margin-bottom:28px"><h2>Our crew in action</h2></div>
+  <div class="grid">
+    <figure><img src="img/window.jpg" alt="Crew member cleaning a window"><figcaption>Window detailing</figcaption></figure>
+    <figure><img src="img/crew.jpg" alt="Crew cleaning glass walls of a new house"><figcaption>Post-construction</figcaption></figure>
+    <figure><img src="img/shop.jpg" alt="Sky Limit shop in Amamorley with laundry"><figcaption>Our Amamorley shop</figcaption></figure>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b>Sky Limit Cleaning Service &amp; Laundry</b><br>Amamorley, Accra · Nationwide services available</div>
+  <div>Call / WhatsApp<br><a href="tel:+233548093344">0548 093 344</a> · <a href="tel:+233598926941">0598 926 941</a></div>
+  <div>Email<br><a href="mailto:skylimitcleaningservice@gmail.com">skylimitcleaningservice@gmail.com</a></div>
+</div></footer>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id), chips = $('chips');
+  $('tno').textContent = '#SL-' + String(Math.floor(1000 + Math.random() * 9000));
+  let job = 'Home cleaning';
+  chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return;
+    chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); job = b.textContent; $('t-job').textContent = job; bump(); });
+  const bump = () => { if (window.gsap) gsap.fromTo('#ticket', { scale: .98 }, { scale: 1, duration: .3, ease: 'back.out(3)' }); };
+  $('size').addEventListener('change', e => { $('t-size').textContent = e.target.value; bump(); });
+  $('date').addEventListener('change', e => { const d = new Date(e.target.value + 'T00:00'); $('t-date').textContent = isNaN(d) ? 'Choose a date' : d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' }); bump(); });
+  $('area').addEventListener('input', e => { $('t-area').textContent = e.target.value || 'Add your area'; });
+  $('send').addEventListener('click', () => {
+    const t = `Hello Sky Limit 👋 Job ticket ${$('tno').textContent}\nJob: ${job}\nSize: ${$('size').value}\nDate: ${$('t-date').textContent}\nLocation: ${$('area').value || '-'}\nName: ${$('name').value || '-'}`;
+    window.open('https://wa.me/233548093344?text=' + encodeURIComponent(t), '_blank');
+  });
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script>
+(function () {
+  if (!window.gsap) { document.getElementById('fog').style.display = 'none'; document.getElementById('sq').style.display = 'none'; return; }
+  gsap.registerPlugin(ScrollTrigger);
+  const mm = gsap.matchMedia();
+  mm.add("(prefers-reduced-motion: reduce)", () => { gsap.set('#fog, #sq', { display: 'none' }); });
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    // squeegee wipes the misted glass clean, left to right
+    const s = { p: 0 };
+    gsap.to(s, { p: 100, duration: 2.2, delay: .6, ease: "power2.inOut", onUpdate: () => {
+      document.getElementById('fog').style.clipPath = `inset(0 0 0 ${s.p}%)`; document.getElementById('sq').style.left = s.p + '%'; },
+      onComplete: () => gsap.to('#sq', { opacity: 0, duration: .4 }) });
+    gsap.from(".hero h1, .hero p, .ctas", { y: 24, opacity: 0, duration: .7, stagger: .12, ease: "power3.out" });
+    gsap.to(".c1", { x: 60, duration: 14, repeat: -1, yoyo: true, ease: "sine.inOut" });
+    gsap.to(".c2", { x: -50, duration: 12, repeat: -1, yoyo: true, ease: "sine.inOut" });
+    // tags drop onto the line and swing
+    gsap.from(".tag", { rotation: () => gsap.utils.random(-14, 14), y: -30, opacity: 0, duration: 1.2, stagger: .08, ease: "elastic.out(1, 0.4)",
+      scrollTrigger: { trigger: ".tags", start: "top 80%", once: true } });
+    gsap.from(".step", { y: 30, opacity: 0, duration: .6, stagger: .12, scrollTrigger: { trigger: ".steps", start: "top 80%", once: true } });
+    gsap.from(".crew figure", { y: 40, opacity: 0, duration: .7, stagger: .12, scrollTrigger: { trigger: ".crew", start: "top 80%", once: true } });
+  });
+})();
+</script>
+
+<!-- jb-credit -->
+<div class="jb-credit" style="all:revert;display:block;margin:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:#111;color:#cfcfcf;font:500 13px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;text-align:center;position:relative;z-index:1">Website designed by <b style="color:#fff;white-space:nowrap">Joseph Bortey</b> · <a href="tel:+233265768743" style="color:#fff;text-decoration:underline;white-space:nowrap">026 576 8743</a></div>
+<style>@media (max-width:760px){.jb-credit{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}}</style>
+<img src="https://hits.sh/josephbortey2003-droid.github.io/skylimit-demo.svg" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" referrerpolicy="no-referrer" loading="eager">
+</body>
+</html>
