@@ -37,28 +37,23 @@ nav.top .wrap { display: flex; align-items: center; justify-content: space-betwe
 .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #c9a90c; }
 .btn.sky { background: #fff; color: var(--navy); box-shadow: 0 4px 0 #b7d8ea; }
 
-/* HERO: squeegee wipe */
-.hero { background: linear-gradient(180deg, var(--sky) 0%, var(--sky-l) 100%); padding: 56px 0 70px; position: relative; overflow: hidden; }
-.cloud { position: absolute; background: #fff; border-radius: 999px; opacity: .8; }
-.cloud::before, .cloud::after { content: ""; position: absolute; background: #fff; border-radius: 50%; }
-.c1 { width: 220px; height: 60px; top: 40px; left: -40px; } .c1::before { width: 110px; height: 110px; top: -55px; left: 40px; } .c1::after { width: 80px; height: 80px; top: -35px; left: 120px; }
-.c2 { width: 180px; height: 50px; top: 120px; right: 4%; } .c2::before { width: 90px; height: 90px; top: -45px; left: 30px; } .c2::after { width: 60px; height: 60px; top: -25px; left: 100px; }
-.hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; position: relative; }
-.hero h1 { margin: 0; font-size: clamp(46px, 6.6vw, 84px); line-height: .98; color: var(--navy); }
-.hero h1 span { color: #fff; -webkit-text-stroke: 2px var(--navy); }
-.hero p { font-size: 19px; color: var(--navy); max-width: 30em; margin: 20px 0 28px; }
+/* HERO: a frosted glass pane over their crew photo; a squeegee periodically wipes a clear streak, the frost creeps back,
+   and visitors can wipe it themselves (canvas: destination-out erase + slow re-frost). */
+.hero { position: relative; min-height: min(88vh, 760px); display: grid; align-items: center; overflow: hidden; background: #9fd3ef; }
+.hero .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.hero .wrap { position: relative; z-index: 2; padding: 70px 0; pointer-events: none; }
+.hero .card { pointer-events: auto; max-width: 560px; background: rgba(255,255,255,.82); backdrop-filter: blur(6px); border-radius: 28px; padding: 34px 34px 30px;
+  box-shadow: 0 30px 60px -30px rgba(24,58,107,.55); border: 2px solid rgba(255,255,255,.9); }
+.hero h1 { margin: 0; font-size: clamp(42px, 5.8vw, 74px); line-height: .98; color: var(--navy); }
+.hero h1 span { color: var(--sky-d); }
+.hero p { font-size: 18.5px; color: var(--navy); margin: 16px 0 24px; }
 .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
-.glass { position: relative; aspect-ratio: 720/951; max-height: 640px; border-radius: 28px; overflow: hidden; border: 8px solid #fff; box-shadow: 0 30px 60px -25px rgba(24,58,107,.6); }
-.glass img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.glass .fog { filter: blur(7px) brightness(1.18) saturate(.55); }
-.glass .haze { position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), rgba(255,255,255,.25) 60%),
-  radial-gradient(circle at 70% 60%, rgba(220,230,240,.5) 0 3px, transparent 4px) 0 0/34px 34px; }
-.fogwrap { position: absolute; inset: 0; clip-path: inset(0 0 0 0%); }
-.squeegee { position: absolute; top: -4%; height: 108%; width: 30px; left: 0%; transform: translateX(-50%); }
-.squeegee i { position: absolute; inset: 0 9px; background: linear-gradient(90deg, #11284d, #2f5f9e, #11284d); border-radius: 6px; }
-.squeegee b { position: absolute; left: 50%; top: 50%; width: 70px; height: 16px; transform: translate(4px, -50%); background: var(--yellow); border-radius: 0 8px 8px 0; }
-.badge { position: absolute; left: 18px; bottom: 18px; background: var(--vest); color: var(--navy); font: 400 15px/1 var(--head); padding: 10px 14px; border-radius: 12px; letter-spacing: .04em; }
-
+.hint { position: absolute; right: 22px; bottom: 20px; z-index: 2; background: var(--vest); color: var(--navy); font: 400 15px/1 var(--head); padding: 10px 14px; border-radius: 12px; letter-spacing: .03em; }
+.squeegee { position: absolute; z-index: 1; width: 34px; height: 190px; left: 0; top: 0; pointer-events: none; opacity: 0; }
+.squeegee i { position: absolute; inset: 0 11px; background: linear-gradient(90deg, #11284d, #2f5f9e, #11284d); border-radius: 6px; box-shadow: 0 6px 14px rgba(0,0,0,.35); }
+.squeegee b { position: absolute; left: 50%; top: 50%; width: 86px; height: 18px; transform: translate(6px, -50%); background: var(--yellow); border-radius: 0 9px 9px 0; box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+.badge { display: inline-block; margin-top: 18px; background: var(--vest); color: var(--navy); font: 400 14px/1 var(--head); padding: 8px 12px; border-radius: 10px; letter-spacing: .04em; }
 /* CLOTHESLINE of services */
 .line-sec { padding: 80px 0 60px; overflow-x: clip; }
 .sec-h { text-align: center; }
@@ -119,8 +114,10 @@ footer a { text-decoration: none; color: var(--yellow); }
 
 @media (max-width: 860px) {
   .links { display: none; }
-  .hero .wrap, .ticket-sec .grid { grid-template-columns: 1fr; gap: 30px; }
-  .glass { max-height: 460px; }
+  .ticket-sec .grid { grid-template-columns: 1fr; gap: 30px; }
+  .hero { min-height: 640px; align-items: end; }
+  .hero .card { padding: 24px 22px; }
+  .hint { top: 16px; bottom: auto; right: 16px; }
   .tags { grid-template-columns: 1fr 1fr; }
   .steps { grid-template-columns: 1fr 1fr; row-gap: 30px; }
   .fields { grid-template-columns: 1fr; }
@@ -141,20 +138,16 @@ footer a { text-decoration: none; color: var(--yellow); }
 </div></nav>
 
 <header class="hero" id="top">
-  <i class="cloud c1"></i><i class="cloud c2"></i>
-  <div class="wrap">
-    <div>
-      <h1>Your space deserves a <span>spotless</span> finish.</h1>
-      <p>Deep cleaning you can trust: homes, offices, new builds and events, plus wash, dry and iron laundry picked up from your door. Based in Amamorley, working nationwide.</p>
-      <div class="ctas"><a class="btn" href="#book">Book a clean →</a><a class="btn sky" href="#laundry">Laundry pickup</a></div>
-    </div>
-    <div class="glass" id="glass">
-      <img src="img/crew.jpg" alt="Sky Limit crew cleaning the glass walls of a new house">
-      <div class="fogwrap" id="fog"><img class="fog" src="img/crew.jpg" alt=""><i class="haze"></i></div>
-      <div class="squeegee" id="sq" aria-hidden="true"><i></i><b></b></div>
-      <span class="badge">★ 4.8 on Google · 30 reviews</span>
-    </div>
-  </div>
+  <img class="photo" src="img/crew.jpg" alt="Sky Limit crew cleaning the glass walls of a new house">
+  <canvas id="frost" aria-hidden="true"></canvas>
+  <div class="squeegee" id="sq" aria-hidden="true"><i></i><b></b></div>
+  <span class="hint">👆 Wipe the glass</span>
+  <div class="wrap"><div class="card">
+    <h1>Your space deserves a <span>spotless</span> finish.</h1>
+    <p>Deep cleaning you can trust: homes, offices, new builds and events, plus wash, dry and iron laundry picked up from your door. Based in Amamorley, working nationwide.</p>
+    <div class="ctas"><a class="btn" href="#book">Book a clean →</a><a class="btn sky" href="#laundry">Laundry pickup</a></div>
+    <span class="badge">★ 4.8 on Google · 30 reviews</span>
+  </div></div>
 </header>
 
 <section class="line-sec" id="services"><div class="wrap">
@@ -242,23 +235,86 @@ footer a { text-decoration: none; color: var(--yellow); }
   });
 })();
 </script>
+<script>
+// FROSTED GLASS: frost = blurred, brightened photo + icy grain + a few crystals, drawn on a canvas over the sharp photo.
+// A squeegee wipes a streak every few seconds (erase with destination-out); the frost slowly creeps back;
+// pointer / touch drags wipe too. Reduced motion: static frost, still wipeable by hand.
+(function () {
+  const hero = document.querySelector('.hero'), cv = document.getElementById('frost'), ctx = cv.getContext('2d'),
+        img = hero.querySelector('.photo'), sq = document.getElementById('sq');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, dpr = 1, frostLayer = null;
+  function coverDraw(c, w, h) {           // draw the photo like object-fit: cover; object-position: 50% 40%
+    const ir = img.naturalWidth / img.naturalHeight, r = w / h;
+    let dw = w, dh = h; if (ir > r) dw = h * ir; else dh = w / ir;
+    c.drawImage(img, (w - dw) * .5, (h - dh) * .4, dw, dh);
+  }
+  function build() {
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = hero.clientWidth; H = hero.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    frostLayer = document.createElement('canvas'); frostLayer.width = cv.width; frostLayer.height = cv.height;
+    const f = frostLayer.getContext('2d'); f.setTransform(dpr, 0, 0, dpr, 0, 0);
+    f.filter = 'blur(16px) brightness(1.12) saturate(.6)'; coverDraw(f, W, H); f.filter = 'none';
+    f.fillStyle = 'rgba(235,246,255,.42)'; f.fillRect(0, 0, W, H);                 // icy wash
+    const n = Math.floor(W * H / 260);
+    for (let i = 0; i < n; i++) {                                                  // frost grain
+      f.fillStyle = 'rgba(255,255,255,' + (Math.random() * .35).toFixed(3) + ')';
+      const sz = Math.random() * 2.2 + .4; f.fillRect(Math.random() * W, Math.random() * H, sz, sz);
+    }
+    f.strokeStyle = 'rgba(255,255,255,.35)'; f.lineWidth = 1;
+    for (let i = 0; i < 40; i++) {                                                 // a few frost crystals
+      const x = Math.random() * W, y = Math.random() * H, L = 6 + Math.random() * 16;
+      for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; f.beginPath(); f.moveTo(x, y); f.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); f.stroke(); }
+    }
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H); ctx.drawImage(frostLayer, 0, 0, W, H);
+  }
+  function erase(x0, y0, x1, y1, w) {
+    ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.lineCap = 'round'; ctx.lineWidth = w;
+    ctx.strokeStyle = '#000'; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.restore();
+  }
+  // slow re-frost: blend a little frost back every frame (a cleared streak fogs over in ~6-8 s)
+  let last = performance.now();
+  function tick(t) {
+    const dt = Math.min(t - last, 64); last = t;
+    if (frostLayer) { ctx.save(); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = .0045 * dt / 16; ctx.drawImage(frostLayer, 0, 0, W, H); ctx.restore(); }
+    requestAnimationFrame(tick);
+  }
+  // automatic squeegee: a vertical blade sweeping across in a gentle S-curve, every 5-8 s
+  function sweep() {
+    if (reduce || document.hidden) return setTimeout(sweep, 4000);
+    const dir = Math.random() < .5 ? 1 : -1, yMid = H * (.3 + Math.random() * .45), dur = 2200, t0 = performance.now();
+    const x0 = dir > 0 ? -60 : W + 60, x1 = dir > 0 ? W + 60 : -60; let px = x0, py = yMid;
+    sq.style.opacity = 1;
+    (function step(now) {
+      const p = Math.min((now - t0) / dur, 1), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      const x = x0 + (x1 - x0) * e, y = yMid + Math.sin(e * Math.PI * 2) * H * .08;
+      erase(px, py, x, y, 170);
+      sq.style.transform = 'translate(' + (x - 17) + 'px,' + (y - 95) + 'px) rotate(' + (dir > 0 ? 0 : 180) + 'deg)';
+      px = x; py = y;
+      if (p < 1) requestAnimationFrame(step); else { sq.style.opacity = 0; setTimeout(sweep, 5200 + Math.random() * 2600); }
+    })(t0);
+  }
+  // hand wiping (drag; mouse also wipes lightly on hover)
+  let down = false, lx = 0, ly = 0;
+  const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener('pointerdown', e => { down = true; const p = pos(e); lx = p[0]; ly = p[1]; erase(lx, ly, lx + .1, ly, 90); });
+  window.addEventListener('pointerup', () => { down = false; });
+  cv.addEventListener('pointermove', e => { const p = pos(e); if (down || e.pointerType === 'mouse') erase(lx, ly, p[0], p[1], down ? 90 : 60); lx = p[0]; ly = p[1]; });
+  function start() { build(); requestAnimationFrame(tick); setTimeout(sweep, reduce ? 0 : 900); }
+  if (img.complete && img.naturalWidth) start(); else img.addEventListener('load', start);
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 200); });
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
 <script>
 (function () {
-  if (!window.gsap) { document.getElementById('fog').style.display = 'none'; document.getElementById('sq').style.display = 'none'; return; }
+  if (!window.gsap) return;
   gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
-  mm.add("(prefers-reduced-motion: reduce)", () => { gsap.set('#fog, #sq', { display: 'none' }); });
   mm.add("(prefers-reduced-motion: no-preference)", () => {
-    // squeegee wipes the misted glass clean, left to right
-    const s = { p: 0 };
-    gsap.to(s, { p: 100, duration: 2.2, delay: .6, ease: "power2.inOut", onUpdate: () => {
-      document.getElementById('fog').style.clipPath = `inset(0 0 0 ${s.p}%)`; document.getElementById('sq').style.left = s.p + '%'; },
-      onComplete: () => gsap.to('#sq', { opacity: 0, duration: .4 }) });
-    gsap.from(".hero h1, .hero p, .ctas", { y: 24, opacity: 0, duration: .7, stagger: .12, ease: "power3.out" });
-    gsap.to(".c1", { x: 60, duration: 14, repeat: -1, yoyo: true, ease: "sine.inOut" });
-    gsap.to(".c2", { x: -50, duration: 12, repeat: -1, yoyo: true, ease: "sine.inOut" });
+    gsap.from(".hero .card", { y: 30, opacity: 0, duration: .8, ease: "power3.out", delay: .2 });
     // tags drop onto the line and swing
     gsap.from(".tag", { rotation: () => gsap.utils.random(-14, 14), y: -30, opacity: 0, duration: 1.2, stagger: .08, ease: "elastic.out(1, 0.4)",
       scrollTrigger: { trigger: ".tags", start: "top 80%", once: true } });
